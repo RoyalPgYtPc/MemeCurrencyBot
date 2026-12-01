@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The MemeCurrency MCv26 roadmap, from rebuilding after V5 through final testing and release.">
+  <meta name="theme-color" content="#040404">
+  <title>MCv26 Roadmap — MemeCurrency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #040404;
+      --panel: rgba(255,255,255,.025);
+      --text: #f0ede8;
+      --muted: rgba(240,237,232,.62);
+      --line: rgba(255,85,0,.16);
+      --orange: #ff5500;
+      --purple: #8b5cf6;
+      --green: #00ff88;
+      --max: 1040px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(255,85,0,.13), transparent 34rem),
+        radial-gradient(ellipse at 100% 30%, rgba(139,92,246,.11), transparent 36rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 "DM Sans", sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .header { border-bottom: 1px solid var(--line); background: rgba(4,4,4,.86); }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; gap: 10px; align-items: center; font: 29px/1 "Bebas Neue", sans-serif; letter-spacing: .04em; text-decoration: none; }
+    .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 9px; background: linear-gradient(135deg,var(--orange),#ec4899); font: 700 12px "Space Mono",monospace; }
+    .brand em { color: var(--orange); font-style: normal; }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 88px 0 48px; }
+    .eyebrow { color: var(--orange); font: 700 11px "Space Mono",monospace; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 14px 0; font: clamp(58px,10vw,112px)/.92 "Bebas Neue",sans-serif; letter-spacing: .01em; }
+    h1 span { color: transparent; background: linear-gradient(110deg,var(--orange),#ec4899,var(--purple)); background-clip: text; -webkit-background-clip: text; }
+    .intro { max-width: 720px; margin: 0; color: var(--muted); font-size: 18px; }
+    .release-status {
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 1px;
+      margin-top: 34px; overflow: hidden; border: 1px solid var(--line);
+      border-radius: 14px; background: var(--line);
+    }
+    .status-cell { padding: 20px 24px; background: #090909; }
+    .status-label { display: block; color: var(--muted); font: 10px "Space Mono",monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .status-value { display: block; margin-top: 5px; color: var(--green); font-size: 19px; font-weight: 700; }
+    main { padding-bottom: 90px; }
+    .timeline { position: relative; display: grid; gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .timeline::before { position: absolute; top: 27px; bottom: 28px; left: 44px; width: 1px; background: linear-gradient(var(--orange),var(--purple)); content: ""; }
+    .milestone {
+      position: relative; display: grid; grid-template-columns: 52px 1fr auto;
+      align-items: start; gap: 18px; padding: 23px 24px 23px 18px;
+      border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+    }
+    .step {
+      position: relative; z-index: 1; display: grid; width: 52px; height: 52px;
+      place-items: center; border: 1px solid rgba(255,85,0,.4);
+      border-radius: 50%; background: #100a07; color: var(--orange);
+      font: 700 13px "Space Mono",monospace;
+    }
+    .milestone h2 { margin: 0 0 6px; font-size: 19px; }
+    .milestone p { margin: 0; color: var(--muted); font-size: 14px; }
+    .badge { margin-top: 4px; padding: 5px 9px; border: 1px solid rgba(0,255,136,.24); border-radius: 999px; background: rgba(0,255,136,.07); color: var(--green); font: 700 9px "Space Mono",monospace; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+    .milestone-final { border-color: rgba(0,255,136,.32); background: linear-gradient(110deg,rgba(0,255,136,.055),rgba(255,255,255,.02)); }
+    .milestone-final .step { border-color: rgba(0,255,136,.45); color: var(--green); background: rgba(0,255,136,.07); }
+    .next {
+      margin-top: 32px; padding: 28px; border: 1px solid rgba(139,92,246,.3);
+      border-radius: 15px; background: linear-gradient(110deg,rgba(139,92,246,.09),rgba(255,85,0,.06));
+    }
+    .next h2 { margin: 0 0 7px; font: 31px/1.05 "Bebas Neue",sans-serif; letter-spacing: .03em; }
+    .next p { max-width: 740px; margin: 0; color: var(--muted); font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 19px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 9px 15px; border: 1px solid rgba(255,255,255,.16); border-radius: 5px; background: rgba(255,255,255,.025); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .button-primary { border-color: transparent; background: var(--orange); color: white; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: 12px; }
+    @media (max-width: 680px) {
+      .nav { min-height: auto; align-items: flex-start; flex-direction: column; padding: 17px 0; }
+      .nav-links { flex-wrap: wrap; gap: 12px 18px; }
+      .hero { padding-top: 60px; }
+      .milestone { grid-template-columns: 42px 1fr; gap: 14px; padding: 18px; }
+      .step { width: 42px; height: 42px; font-size: 11px; }
+      .timeline::before { left: 38px; }
+      .badge { grid-column: 2; justify-self: start; margin-top: -6px; }
+    }
+    @media (max-width: 430px) {
+      .release-status { grid-template-columns: 1fr; }
+      .intro { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">MC</span><span>Meme<em>Currency</em></span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="news.html">News</a>
+        <a href="news/mcv26.html">Release notes</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero wrap">
+    <div class="eyebrow">MCv26 · Roadmap</div>
+    <h1>From rebuild<br>to <span>release.</span></h1>
+    <p class="intro">
+      Reddit’s removal of infrastructure V5 depended on meant we had to suspend it.
+      We rebuilt MemeCurrency as MCv26. Here’s the path from that reset through final testing and release.
+    </p>
+    <div class="release-status" aria-label="Current roadmap status">
+      <div class="status-cell"><span class="status-label">Final testing</span><span class="status-value">Complete</span></div>
+      <div class="status-cell"><span class="status-label">MCv26 release</span><span class="status-value">Live</span></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <ol class="timeline" aria-label="MCv26 release milestones">
+      <li class="milestone">
+        <span class="step" aria-hidden="true">01</span>
+        <div>
+          <h2>Start again after V5</h2>
+          <p>We set aside the suspended V5 plan and rebuilt the next chapter around the features members use and asked for.</p>
+        </div>
+        <span class="badge">Complete</span>
+      </li>
+      <li class="milestone">
+        <span class="step" aria-hidden="true">02</span>
+        <div>
+          <h2>Bring progression together</h2>
+          <p>Daily and login rewards, the Lucky Wheel, rotating quests, and achievements give members more ways to take part.</p>
+        </div>
+        <span class="badge">Complete</span>
+      </li>
+      <li class="milestone">
+        <span class="step" aria-hidden="true">03</span>
+        <div>
+          <h2>Make it personal and social</h2>
+          <p>Profiles and privacy controls, shop and flair improvements, and member-to-member gifts make the economy feel more connected.</p>
+        </div>
+        <span class="badge">Complete</span>
+      </li>
+      <li class="milestone">
+        <span class="step" aria-hidden="true">04</span>
+        <div>
+          <h2>Final testing & fairness review</h2>
+          <p>We checked the complete member experience and reviewed rewards, spending, gifts, and moderation protections before release.</p>
+        </div>
+        <span class="badge">Complete</span>
+      </li>
+      <li class="milestone milestone-final">
+        <span class="step" aria-hidden="true">05</span>
+        <div>
+          <h2>MCv26 release</h2>
+          <p>The rebuilt MemeCurrency experience is released. Follow the news page for future updates and community announcements.</p>
+        </div>
+        <span class="badge">Live now</span>
+      </li>
+    </ol>
+
+    <section class="next" aria-labelledby="what-next">
+      <h2 id="what-next">What comes next?</h2>
+      <p>
+        MCv26 is live. Future improvements will follow community feedback and will be shared as they’re ready;
+        this roadmap reflects the completed work leading to the current release.
+      </p>
+      <div class="actions">
+        <a class="button button-primary" href="news/mcv26.html">Read MCv26 release notes</a>
+        <a class="button" href="news.html">Browse news & updates</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 MemeCurrency Dev Team · MCv26 · Community currency with no real-world monetary value.</div></footer>
+</body>
+</html>
