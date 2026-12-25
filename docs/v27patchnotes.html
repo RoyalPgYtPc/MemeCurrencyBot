@@ -7,6 +7,26 @@
     <meta name="description" content="Official MemeCurrency v27.0 patch notes covering themes, achievements, wagers, quests, economy changes and anti-cheat improvements." />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;700&family=Space+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="news/news.css">
+
+    <style>
+        .theme-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:24px 0; }
+        .theme-gallery figure { margin:0; }
+        .theme-gallery img { display:block; width:100%; height:auto; border:1px solid rgba(255,255,255,.1); border-radius:12px; }
+        .theme-gallery figcaption { margin-top:8px; color:rgba(255,255,255,.68); font-size:.86rem; }
+        .interactive-compare { margin:28px 0; }
+        .compare-stage { position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.12); border-radius:12px; background:#08090d; line-height:0; }
+        .compare-stage > img { display:block; width:100%; height:auto; }
+        .compare-after { position:absolute; inset:0; overflow:hidden; clip-path:inset(0 0 0 var(--split,50%)); }
+        .compare-after img { display:block; width:100%; height:100%; object-fit:contain; object-position:left top; }
+        .compare-after::before { position:absolute; z-index:1; top:0; bottom:0; left:0; width:2px; background:#fff; box-shadow:0 0 12px rgba(0,0,0,.7); content:""; }
+        .compare-label { position:absolute; z-index:2; top:12px; padding:6px 9px; border-radius:6px; background:rgba(0,0,0,.72); color:#fff; font:700 10px 'Space Mono',monospace; letter-spacing:.06em; text-transform:uppercase; line-height:1.2; }
+        .compare-label-before { left:12px; }
+        .compare-label-after { right:12px; }
+        .compare-control { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px; margin-top:12px; color:rgba(255,255,255,.7); font-size:.8rem; }
+        .compare-control input { width:100%; accent-color:#ff6b00; cursor:ew-resize; }
+        .interactive-compare figcaption { margin-top:8px; color:rgba(255,255,255,.68); font-size:.86rem; }
+        @media (max-width:680px) { .theme-gallery { grid-template-columns:1fr; } }
+    </style>
     <style>
         .article-image { margin: 28px 0; }
         .article-image img { display:block; width:100%; max-height:520px; object-fit:cover; border:1px solid rgba(255,255,255,.09); border-radius:12px; }
@@ -103,6 +123,33 @@
                 <figcaption>Appearance settings now bring the new and existing themes together.</figcaption>
             </figure>
 
+
+            <h3>Interactive Liquid Glass Comparison</h3>
+            <p>Drag the slider or use the arrow keys while the control is focused to compare the previous Liquid Glass appearance with its v27.0 refinement.</p>
+            <figure class="interactive-compare" data-image-compare>
+                <div class="compare-stage">
+                    <img src="v27Screenshots/OldLiquidGlass.png" alt="Previous Liquid Glass theme" />
+                    <div class="compare-after" style="--split:50%">
+                        <img src="v27Screenshots/NewLiquidGlass.png" alt="Updated Liquid Glass theme" />
+                    </div>
+                    <span class="compare-label compare-label-before" aria-hidden="true">Previous</span>
+                    <span class="compare-label compare-label-after" aria-hidden="true">v27.0</span>
+                </div>
+                <label class="compare-control">
+                    <span>Previous</span>
+                    <input type="range" min="0" max="100" value="50" aria-label="Compare previous and updated Liquid Glass themes" />
+                    <span>v27.0</span>
+                </label>
+                <figcaption>Interactive before-and-after comparison of the Liquid Glass theme.</figcaption>
+            </figure>
+            <h3>New Theme Screenshots</h3>
+            <div class="theme-gallery">
+                <figure><img src="v27Screenshots/RDTNativepng.png" alt="Reddit Native theme in dark appearance" loading="lazy" /><figcaption>Reddit Native — dark appearance</figcaption></figure>
+                <figure><img src="v27Screenshots/RDTNativepngLight.png" alt="Reddit Native theme in light appearance" loading="lazy" /><figcaption>Reddit Native — light appearance</figcaption></figure>
+                <figure><img src="v27Screenshots/MaterialDark.png" alt="Material theme in dark appearance" loading="lazy" /><figcaption>Material — dark appearance</figcaption></figure>
+                <figure><img src="v27Screenshots/MaterialLight.png" alt="Material theme in light appearance" loading="lazy" /><figcaption>Material — light appearance</figcaption></figure>
+            </div>
+
             <h3>Existing Theme Improvements</h3>
             <div class="feature-grid">
                 <div class="feature-item">
@@ -163,6 +210,12 @@
             <p>
                 Members' equipped flairs are now visible directly on leaderboards and profiles, making flair collection easier to recognise across the community.
             </p>
+
+
+            <figure class="article-image">
+                <img src="v27Screenshots/Leaderboard.png" alt="MemeCurrency leaderboard showing equipped member flairs" loading="lazy" />
+                <figcaption>Equipped flairs now appear on the leaderboard.</figcaption>
+            </figure>
 
             <h2 id="achievements">Achievement Milestones</h2>
             <p>
@@ -265,7 +318,7 @@
             </p>
 
             <figure class="article-image">
-                <img src="images/screenshots/Homepage.png" alt="MemeCurrency home screen with today's reward limits" />
+                <img src="v27Screenshots/RewardsLimits.png" alt="MemeCurrency home screen with today's reward limits and earning cap meter" />
                 <figcaption>Today's reward limits now make the current earning cap more visible.</figcaption>
             </figure>
 
@@ -435,6 +488,15 @@
             const progress = document.getElementById('prog');
             const height = document.documentElement.scrollHeight - window.innerHeight;
             progress.style.width = (height > 0 ? (window.scrollY / height) * 100 : 0) + '%';
+        });
+
+
+        document.querySelectorAll('[data-image-compare]').forEach((comparison) => {
+            const slider = comparison.querySelector('input[type="range"]');
+            const after = comparison.querySelector('.compare-after');
+            slider.addEventListener('input', () => {
+                after.style.setProperty('--split', `${slider.value}%`);
+            });
         });
 
         window.onload = function() {
