@@ -1,1 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MemeCurrency v27.0 Patch Notes | MemeCurrency News</title>
+    <meta name="description" content="Official MemeCurrency v27.0 patch notes covering themes, achievements, wagers, quests, economy changes and anti-cheat improvements." />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="news/news.css">
+</head>
+<body>
+    <div id="prog"></div>
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
 
+    <header class="art-hero">
+        <div class="hgrid"></div>
+        <div class="art-hero-inner">
+            <a href="news.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back to News
+            </a>
+
+            <div class="breadcrumb">
+                <a href="news.html">News Hub</a>
+                <span class="breadcrumb-sep">/</span>
+                <span class="breadcrumb-cur">v27.0 Patch Notes</span>
+            </div>
+
+            <div class="art-meta-top">
+                <span class="cat-tag tag-ann">Official Release</span>
+                <span class="art-date">2027</span>
+                <span class="art-read-time">12 min read</span>
+            </div>
+
+            <h1 class="art-title"><span>MemeCurrency v27.0</span></h1>
+            <p class="art-standfirst">
+                A major update focused on personalisation, the economy, new progression systems, a refined interface and fixes discovered during extensive testing.
+            </p>
+
+            <div class="art-stats">
+                <div class="as-item"><span class="as-num">2</span><span class="as-lbl">New Themes</span></div>
+                <div class="as-item"><span class="as-num">Wagers</span><span class="as-lbl">Personal Challenges</span></div>
+                <div class="as-item"><span class="as-num">3</span><span class="as-lbl">Premium Badges</span></div>
+                <div class="as-item"><span class="as-num">v27.0</span><span class="as-lbl">2027 Release</span></div>
+            </div>
+            <div class="art-divider"></div>
+        </div>
+    </header>
+
+    <main class="art-body">
+        <div class="prose">
+            <h2>Release Overview</h2>
+            <p>
+                We have officially moved from v26.0.1 to v27.0 for 2027. This release improves personalisation and the economy, introduces new progression systems, refines the interface and addresses several underlying bugs found during testing.
+            </p>
+
+            <div class="highlight-box">
+                <div class="hb-label">Major Additions</div>
+                <ul>
+                    <li>Two new themes: Reddit Native and Android Material</li>
+                    <li>Major refinements to existing themes</li>
+                    <li>New achievement milestones</li>
+                    <li>Expanded daily and weekly quest pools</li>
+                    <li>A new personalised Wagers system</li>
+                    <li>Equipped flairs on leaderboards and profiles</li>
+                    <li>Three new permanent premium badges</li>
+                    <li>Improved earning-limit visibility</li>
+                    <li>New and refined animations</li>
+                </ul>
+            </div>
+
+            <h2 id="appearance">Appearance and Interface</h2>
+
+            <h3>Reddit Native Theme</h3>
+            <p>
+                Reddit Native is a compact dark interface inspired by Reddit's desktop design. It features navy-coloured surfaces, Reddit-red accents, compact rectangular cards and improved button-label contrast.
+            </p>
+
+            <h3>Material Theme</h3>
+            <p>
+                Material is an Android-inspired theme for members who prefer filled controls and tonal surfaces. It supports both light and dark device appearances and includes dedicated component styling and motion tokens.
+            </p>
+
+            <figure class="article-image">
+                <img src="images/screenshots/ApperanceSettings.png" alt="MemeCurrency appearance settings showing theme choices" />
+                <figcaption>Appearance settings now bring the new and existing themes together.</figcaption>
+            </figure>
+
+            <h3>Existing Theme Improvements</h3>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <span class="fi-num">01</span>
+                    <h4>Minimalist</h4>
+                    <p>Improved native light and dark controls, clearer surfaces and consistent divider styling.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="fi-num">02</span>
+                    <h4>Liquid Glass</h4>
+                    <p>Reworked translucent surfaces, improved backdrop blur, layered reflections and restrained ambient colour and shadows.</p>
+                </div>
+            </div>
+
+            <h3>Shared Interface Improvements</h3>
+            <ul>
+                <li>An animated navigation lens adapts to the active appearance theme.</li>
+                <li>Hover, press and selection feedback can be controlled through preferences.</li>
+                <li>Shop cards have clearer descriptions and purchase layouts.</li>
+                <li>Flairs, boosters and badges now have individual purchase animations.</li>
+                <li>Tablet layouts have been improved.</li>
+                <li>Navigation tabs stay on one line and scroll horizontally when necessary.</li>
+                <li>Appearance-setting transitions have been refined.</li>
+            </ul>
+
+            <h2 id="motion">Animation and Motion</h2>
+            <p>
+                v27.0 introduces a more refined motion system across navigation, shop interactions and content transitions.
+            </p>
+
+            <h3>Animated Navigation Lens</h3>
+            <p>
+                A shared animated lens now follows the selected navigation tab, using a restrained highlight with theme-specific surfaces and styling.
+            </p>
+
+            <h3>Purchase Animations</h3>
+            <p>
+                Individual purchase animations are now used for flairs, boosters and badges. Each animation is tuned to the selected theme and respects the user's Animation setting and the operating system's reduced-motion preference.
+            </p>
+
+            <h3>Viewport-Triggered Motion</h3>
+            <p>
+                Content entrance, progress and purchase animations begin only when their content enters the visible viewport. Interaction feedback remains immediate, while scroll-triggered reveals are shorter and more subtle with no fixed delay between individual items.
+            </p>
+
+            <h3>Refined Timing and Accessibility</h3>
+            <ul>
+                <li>Content appears continuously as it enters the viewport.</li>
+                <li>Material uses dedicated motion easing and duration tokens.</li>
+                <li>Controls use short standard easing.</li>
+                <li>Content entry uses emphasised deceleration.</li>
+                <li>User animation preferences and system reduced-motion settings are respected.</li>
+                <li>Style-change transition suppression now clears reliably after its settling period.</li>
+                <li>Liquid Glass lens animations no longer fail to run after appearance changes.</li>
+            </ul>
+
+            <h2 id="flairs">Equipped Flair Marking</h2>
+            <p>
+                Members' equipped flairs are now visible directly on leaderboards and profiles, making flair collection easier to recognise across the community.
+            </p>
+
+            <h2 id="achievements">Achievement Milestones</h2>
+            <p>
+                The achievement system now includes additional milestones for members who actively participate in the economy and community.
+            </p>
+
+            <figure class="article-image">
+                <img src="images/screenshots/Achievements.png" alt="MemeCurrency achievements dashboard" />
+                <figcaption>The expanded achievement dashboard includes the new economy, streak and collection milestones.</figcaption>
+            </figure>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <span class="fi-num">Posts</span>
+                    <h4>Community Activity</h4>
+                    <p>Milestones for 100 posts, 500 posts, 100 comments and 500 comments.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="fi-num">MC</span>
+                    <h4>Currency and Earnings</h4>
+                    <p>A 25,000 MC balance milestone and a lifetime earnings milestone.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="fi-num">30</span>
+                    <h4>Daily Streak</h4>
+                    <p>A milestone for maintaining a 30-day daily claim streak.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="fi-num">6</span>
+                    <h4>Flair Collection</h4>
+                    <p>A six-tier collection milestone for expanding a member's flair set.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="fi-num">10K</span>
+                    <h4>Transfers Sent</h4>
+                    <p>A milestone for sending 10,000 MC through member transfers.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="fi-num">25</span>
+                    <h4>Transfers Received</h4>
+                    <p>A milestone for receiving 25 member transfers.</p>
+                </div>
+            </div>
+
+            <p>
+                All achievements use existing tracked statistics and retain idempotent reward processing and balance-cap safeguards.
+            </p>
+
+            <h2 id="quests">Quests and Personalised Wagers</h2>
+
+            <h3>Expanded Quest Pools</h3>
+            <p>
+                Daily and weekly quest pools now cover more ways to participate. New goals include posting, commenting and transferring MemeCurrency while retaining the existing progress tracking and reward rules.
+            </p>
+
+            <figure class="article-image">
+                <img src="images/screenshots/Quests.png" alt="MemeCurrency quests interface" />
+                <figcaption>Daily and weekly quests now have a wider variety of goals.</figcaption>
+            </figure>
+
+            <h3>Introducing Wagers</h3>
+            <p>
+                Wagers are a new section alongside Daily and Weekly quests. Members can take server-generated self-challenges involving earning MC, unlocking achievements, purchasing flairs, completing quests and maintaining daily streaks.
+            </p>
+
+            <h3>Personalised Challenges</h3>
+            <p>
+                Wager targets and estimated difficulty use recent activity, current progress, current balance and existing unlocks. Every challenge is generated against the member's current state rather than using one fixed target for everyone.
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Wager Rule</th><th>Limit</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Maximum stake</td><td>5% of current balance</td></tr>
+                        <tr><td>Open wagers</td><td>3 at a time</td></tr>
+                        <tr><td>Winning payout</td><td>Stake + personalised bonus</td></tr>
+                        <tr><td>Maximum payout</td><td>2× the stake</td></tr>
+                        <tr><td>Losing wager</td><td>Stake is forfeited</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Wager Security and Reliability</h3>
+            <ul>
+                <li>Stakes are debited atomically.</li>
+                <li>Goals and payout terms are validated server-side.</li>
+                <li>Placement and settlement are retry-safe.</li>
+                <li>Quest completion progress persists across daily and weekly resets.</li>
+                <li>Open and pending-win wagers are protected from history trimming.</li>
+            </ul>
+
+            <h2 id="economy">Economy Changes</h2>
+
+            <h3>Today's Reward Limits</h3>
+            <p>
+                The Home screen now shows the member's current flair-based earning cap. Today's reward limits include a balance-versus-cap meter with accessible progress bars for rewarded posts and comments and clearer spacing between stacked claim actions.
+            </p>
+
+            <figure class="article-image">
+                <img src="images/screenshots/Homepage.png" alt="MemeCurrency home screen with today's reward limits" />
+                <figcaption>Today's reward limits now make the current earning cap more visible.</figcaption>
+            </figure>
+
+            <p>
+                When a balance exceeds its current cap, the meter remains accessible at 100% and displays an overflow indication.
+            </p>
+
+            <h3>Premium Badges</h3>
+            <p>
+                Three permanent, one-time-purchase premium badges have been added as optional currency sinks. Existing rewards and balances remain unchanged.
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Badge</th><th>Price</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Premium Badge I</td><td>1,500 MC</td></tr>
+                        <tr><td>Premium Badge II</td><td>5,000 MC</td></tr>
+                        <tr><td>Premium Badge III</td><td>15,000 MC</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <figure class="article-image">
+                <img src="images/screenshots/Shop.png" alt="MemeCurrency shop featuring premium badges and purchasable items" />
+                <figcaption>The shop includes the three new permanent premium badges.</figcaption>
+            </figure>
+
+            <h3>Booster Storage</h3>
+            <p>
+                Newly stored boosters are now limited to three of each type. The shop displays current storage and disables purchases that would exceed the limit. Existing booster inventory remains usable and previously owned boosters are not removed.
+            </p>
+
+            <h2 id="integrity">Economy Integrity and Anti-Cheat</h2>
+
+            <h3>Moderator Resets and the Ledger</h3>
+            <p>
+                Moderator resets now preserve the economy ledger. When a member's progress is reset, removed balance is recorded as burned in the same transaction, preserving <strong>Minted − Burned = Total Supply</strong>.
+            </p>
+
+            <h3>Wager History Protection</h3>
+            <p>
+                History trimming now affects only settled wagers. Open and pending-win wagers remain retained, and replay protection for wager requests has its own key so retries cannot debit a second stake after older history expires.
+            </p>
+
+            <h3>Gift Reporting</h3>
+            <p>
+                Gift commands now report the correct outcome. If bookkeeping fails after coins have already moved, the command no longer incorrectly reports the gift as failed.
+            </p>
+
+            <h3>Discount Calculations</h3>
+            <p>
+                Discount pricing now uses integer arithmetic. For example, 300 MC − 10% is correctly calculated as 270 MC, preventing floating-point rounding errors from producing incorrect prices.
+            </p>
+
+            <h3>Quest Progress</h3>
+            <p>
+                Daily and weekly activity counters now use atomic increments. Simultaneous posts and comments, including Reddit event redeliveries, can no longer cause progress counts to be lost.
+            </p>
+
+            <h3>Flair Balance-Cap Enforcement</h3>
+            <p>
+                Flair-based earning caps are now enforced inside every claim. Daily bonuses and login rewards check the cap themselves. Frozen members no longer receive misleading achievement-unlocked notifications for achievements whose rewards were deferred.
+            </p>
+
+            <h3>Seasonal Theme Protection</h3>
+            <p>
+                Seasonal theme keys now expire through their own TTL. Readers no longer delete these keys, preventing race conditions that could otherwise wipe seasonal themes.
+            </p>
+
+            <h3>Anti-Cheat Event Handling</h3>
+            <ul>
+                <li>Reddit redelivered trigger events no longer double-count behaviour-profile data.</li>
+                <li>Redelivered events no longer repeatedly escalate anti-cheat freezes.</li>
+                <li>Freeze escalation is monotonic.</li>
+                <li>A milder anomaly batch cannot reduce or lift an existing freeze.</li>
+                <li>Only moderator action can lift an existing automatic freeze.</li>
+                <li>Negative time gaps caused by clock skew no longer trigger critical impossible-action anomalies.</li>
+            </ul>
+
+            <h3>Gift Limit Protection</h3>
+            <p>
+                The per-post gift limit no longer silently expires after a week. Limit keys receive a TTL only when explicitly requested.
+            </p>
+
+            <h3>Malformed Request Handling</h3>
+            <p>
+                A non-object JSON request body is now handled safely:
+            </p>
+            <ul>
+                <li>Actions return HTTP 400.</li>
+                <li>Triggers are acknowledged safely.</li>
+                <li>Internal server errors are no longer produced.</li>
+            </ul>
+
+            <h2 id="testing">Testing and Internal Improvements</h2>
+
+            <h3>Insider Testing</h3>
+            <p>
+                The testing infrastructure now includes an insider-testing build switch, a test-only dashboard tab, and version, channel and username watermarks. Server-side subreddit checks automatically disable the testing tab and watermark on the owner subreddit. The insider-testing switch currently remains disabled.
+            </p>
+
+            <h3>Restricted Testing Console</h3>
+            <p>
+                A restricted local Testing console provides a safe command allowlist, runtime diagnostics for test-build context, browser motion diagnostics and browser blur diagnostics. It does not evaluate code or display source code, secrets or server logs.
+            </p>
+
+            <h3>Test Coverage</h3>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <span class="fi-num">10</span>
+                    <h4>Anti-Cheat Tests</h4>
+                    <p>Covering temporal anomalies, freeze escalation, moderator protection, appeals and Discord alert cooldowns and caps.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="fi-num">Fuzz</span>
+                    <h4>Wager Conservation</h4>
+                    <p>Concurrent wager creation and settlement are checked for coin-accounting consistency.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="fi-num">Style</span>
+                    <h4>Appearance Hardening</h4>
+                    <p>More complete appearance assertions and removal of a mis-keyed settings lookup.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="fi-num">Reset</span>
+                    <h4>Time and Release Tests</h4>
+                    <p>Correct weekly-reset assertions and release-version tests that follow the version scheme.</p>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <div class="nb-label">MemeCurrency v27.0</div>
+                <p>v27.0 expands the visual experience, adds new progression opportunities, introduces personalised challenges and strengthens the underlying economy. We will continue monitoring the release and addressing issues as they are identified.</p>
+            </div>
+
+            <blockquote>
+                <p>Thank you to everyone who continues to use, test and contribute to MemeCurrency.</p>
+                <cite>— MemeCurrency Dev Team</cite>
+            </blockquote>
+        </div>
+
+        <div class="art-footer">
+            <div class="art-footer-row">
+                <div class="art-tags">
+                    <span class="art-tag">v27.0</span>
+                    <span class="art-tag">Themes</span>
+                    <span class="art-tag">Wagers</span>
+                    <span class="art-tag">Economy</span>
+                    <span class="art-tag">Anti-Cheat</span>
+                </div>
+                <div class="share-row" id="share-links-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="fbot">
+            <p>&copy; 2027 MemeCurrency Dev Team.</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const progress = document.getElementById('prog');
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            progress.style.width = (height > 0 ? (window.scrollY / height) * 100 : 0) + '%';
+        });
+
+        window.onload = function() {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent(document.title);
+            const container = document.getElementById("share-links-container");
+            container.innerHTML = `
+                <span class="share-lbl">Share Release:</span>
+                <a href="https://twitter.com/intent/tweet?text=${title}&url=${url}" target="_blank" class="share-btn">TW</a>
+                <a href="https://www.reddit.com/submit?url=${url}&title=${title}" target="_blank" class="share-btn">RD</a>
+            `;
+        };
+    </script>
+</body>
+</html>
